@@ -13,8 +13,8 @@
 # the Doc Template for RISC-V Extensions.
 
 DATE ?= $(shell date +%Y-%m-%d)
-VERSION ?= 0.7.7
-REVMARK ?= Updated Release Candidate for ARC Review
+VERSION ?= 0.7.8
+REVMARK ?= Release Candidate for ARC Review round-4
 DOCKER_RUN := docker run --rm -v ${PWD}:/build -w /build \
 ghcr.io/riscv/riscv-docs-base-container-image:latest
 

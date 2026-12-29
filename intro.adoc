@@ -3,7 +3,7 @@
 Debugging and tracing are essential for developers to identify and rectify software and hardware issues, optimize performance, and ensure robust system functionality. The debugging and tracing extensions in the RISC-V ecosystem play a pivotal role in enabling these capabilities, allowing developers to monitor and control the execution of programs during the development, testing, and production phases. However, the current RISC-V Debug specification grants the external debugger the highest privilege in the system, regardless of the privilege level at which the target system is running, and tracing is also allowed in all privilege modes. This leads to privilege escalation and information leakage issues when multiple actors are present. 
 
 
-This specification defines <<dmsec, Debug Module Security Extension (non-ISA extension)>> and <<Sdsec, Secure Debug and Secure Trace ISA extensions>> (collectively referred to as Sdsec) to address the above security issues in the current _The RISC-V Debug Specification_ cite:[dbgspec] and trace specifications cite:[etrace] cite:[ntrace]. It also defines the trigger delegation extensions <<smtdeleg, Smtdeleg, Sstcfg>>, <<sucsrind, Sucsrind>>, and <<sutcfg, Sutcfg>>, which let software and external debuggers with less than M-mode privilege access Sdtrig triggers.
+This specification defines <<dmsec, Debug Module Security Extension (non-ISA extension)>> and <<Sdsec, Secure Debug and Secure Trace ISA extensions>> (collectively referred to as Sdsec) to address the above security issues in the current _The RISC-V Debug Specification_ cite:[dbgspec] and trace specifications cite:[etrace] cite:[ntrace].
 
 At a high level, the Debug Module Security Extension provides a platform-level control state, <<pdbgsecen,`pdbgsecen`>>, to enable or bypass the debug security constraints. The Secure Debug and Secure Trace ISA extensions provide per-hart debug and trace control states, including platform-controlled <<mdbgctl,`mdbgen`>> and <<trcctlcsr,`mtrcen`>> states for M-mode and lower-privilege control states in <<mdtcfgreg,`mdtcfg`>>. Together, these control states determine whether external debug or trace is allowed at the hart's current privilege mode. `pdbgsecen` does not control trace. Implementation of either ISA family is optional even when the corresponding external debug or trace facility is present.
 
@@ -28,7 +28,7 @@ The debug security policy for a hart is enforced through a hierarchical control 
 The debug security control logic validates all debug requests and triggers whose `ACTION`=1 against the hart's current privilege level and the configured debug security control states. The validation procedure involves two steps: (1) checking `pdbgsecen` to determine whether the debug security policy is enabled and (2) checking the hierarchical control states to determine whether external debug is allowed at the hart's current privilege level. Debug requests that fail validation are either dropped or kept pending until the hart transitions to a debug-allowed privilege mode. <<Sdsecextdbg,External Debug Security Extensions>> defines the detailed behavior.
 
 [[extdbg]]
-image::external_debug_dm.drawio.png[title="The debug security control for one hart",align="center"]
+image::external_debug_dm.svg[title="The debug security control for one hart",align="center"]
 
 The hierarchical control applies as follows for a single hart:
 
@@ -52,7 +52,7 @@ The trace security policy for a hart is enforced through a hierarchical control 
 The security control logic determines whether trace is allowed based on the hart's current privilege level and the configured trace security control states. The `sec_inhibit` sideband signal to the trace encoder is asserted when trace is not allowed; equivalently, `sec_inhibit` is the inverse of the trace-allowed decision shown in the reference control logic. <<sdsectrc,Trace Security Extensions>> defines the detailed behavior.
 
 [[exttrace]]
-image::external_debug_trace.drawio.png[title="The trace security control for one hart",align="center"]
+image::external_debug_trace.svg[title="The trace security control for one hart",align="center"]
 
 The hierarchical control applies as follows for a single hart:
 
