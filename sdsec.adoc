@@ -190,7 +190,7 @@ The `SEDBGEN` field only takes effect when `mdbgen` is 0.
 
 When `SEDBGEN` is set to 1, S/HS-mode external debug is allowed:
 
-- The <<dbgaccpriv, debug access privilege>> for the hart is S/HS-mode. Abstract Commands, including Quick Access, and instructions in the Program Buffer operate with S/HS-mode privilege.
+- The <<dbgaccpriv, debug access privilege>> for the hart is S/HS-mode. Abstract Commands and instructions in the Program Buffer operate with S/HS-mode privilege.
 - The <<dbops, debug operations>> are allowed when the hart executes in S/HS-mode, U-mode, VS-mode, or VU-mode.
 - Privilege-changing instructions (other than EBREAK) executed in the Program Buffer must raise an exception, stopping execution and setting `abstractcs`.CMDERR to 3.
 - The `sdcsr` and `sdpc` registers (<<smodecsr>>) are introduced in Smsedbgsec to provide an S/HS-mode debugger with access to `dcsr` and `dpc`.
@@ -294,7 +294,7 @@ The `VSEDBGEN` field only takes effect when both `mdbgen` is 0 and `SEDBGEN` is 
 
 When `VSEDBGEN` is set to 1, VS-mode external debug is allowed:
 
-- The <<dbgaccpriv, debug access privilege>> for the hart is VS-mode. Abstract Commands, including Quick Access, and instructions in the Program Buffer operate with VS-mode privilege.
+- The <<dbgaccpriv, debug access privilege>> for the hart is VS-mode. Abstract Commands and instructions in the Program Buffer operate with VS-mode privilege.
 - The <<dbops, debug operations>> are allowed when the hart executes in VS-mode or VU-mode.
 - Privilege-changing instructions (other than EBREAK) executed in the Program Buffer must raise an exception, stopping execution and setting `abstractcs`.CMDERR to 3.
 - The `sdcsr` and `sdpc` registers (from Smsedbgsec) provide VS-mode read/write access to `dcsr` and `dpc`, respectively, as specified in <<vsmodecsr>>.
